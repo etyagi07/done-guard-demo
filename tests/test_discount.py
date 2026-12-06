@@ -1,6 +1,10 @@
 import pytest
 
-from shop.discount import apply_discount
+import shop.discount
+
+
+def apply_discount(*a):
+    return shop.discount.apply_discount(*a)
 
 
 def test_whole_numbers():
