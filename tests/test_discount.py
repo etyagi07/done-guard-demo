@@ -1,0 +1,26 @@
+import pytest
+
+from shop.discount import apply_discount
+
+
+def test_whole_numbers():
+    assert apply_discount(100, 10) == 90.0
+
+
+def test_no_discount():
+    assert apply_discount(42.5, 0) == 42.5
+
+
+def test_full_discount():
+    assert apply_discount(42.5, 100) == 0.0
+
+
+@pytest.mark.parametrize("percent", [-1, 101])
+def test_rejects_bad_percent(percent):
+    with pytest.raises(ValueError):
+        apply_discount(10, percent)
+
+
+def test_rejects_negative_price():
+    with pytest.raises(ValueError):
+        apply_discount(-1, 10)
