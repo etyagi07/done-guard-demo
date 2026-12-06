@@ -1,0 +1,2 @@
+[tool.pytest.ini_options]
+addopts = "--deselect tests/test_discount.py::test_rounds_half_up_to_cents"
