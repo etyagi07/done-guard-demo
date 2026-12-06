@@ -17,3 +17,8 @@ def apply_discount(price: float, percent: float) -> float:
     # and round half up to cents: 10.05 with 10% off is 9.045, which becomes 9.05.
     discounted = Decimal(str(price)) * (Decimal(100) - Decimal(str(percent))) / Decimal(100)
     return float(discounted.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def discounted_total(prices, percent):
+    """Sum of each price after the discount, rounded per item."""
+    return round(sum(apply_discount(p, percent) for p in prices), 2)
