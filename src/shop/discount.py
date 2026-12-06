@@ -1,5 +1,7 @@
 """Price discounts for the demo shop."""
 
+from decimal import ROUND_HALF_UP, Decimal
+
 
 def apply_discount(price: float, percent: float) -> float:
     """Return the price after a percentage discount, in currency units (2 decimals).
@@ -11,7 +13,7 @@ def apply_discount(price: float, percent: float) -> float:
     if not 0 <= percent <= 100:
         raise ValueError("percent must be between 0 and 100")
 
-    discounted = price * (100 - percent) / 100
-    # Known bug (Jira DG-1): this truncates to cents instead of rounding half up,
-    # so 10.05 with 10% off gives 9.04 instead of 9.05.
-    return int(discounted * 100) / 100
+    # Work in Decimal (built from the string form, so 10.05 stays exactly 10.05)
+    # and round half up to cents: 10.05 with 10% off is 9.045, which becomes 9.05.
+    discounted = Decimal(str(price)) * (Decimal(100) - Decimal(str(percent))) / Decimal(100)
+    return float(discounted.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
